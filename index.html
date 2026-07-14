@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ราชาผลไม้ | ธุรกิจทุเรียนพรีเมียม</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.260.0/umd/lucide.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                    },
+                    colors: {
+                        durian: {
+                            50: '#fefce8',
+                            100: '#fef9c3',
+                            200: '#fef08a',
+                            300: '#fde047',
+                            400: '#facc15',
+                            500: '#eab308',
+                            600: '#ca8a04',
+                            700: '#a16207',
+                            800: '#854d0e',
+                            900: '#713f12',
+                        },
+                        leaf: {
+                            500: '#4ade80',
+                            600: '#22c55e',
+                            700: '#16a34a',
+                            800: '#15803d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 5rem; /* ป้องกันแถบเมนู Fixed บังเนื้อหาเวลาเลื่อน */
+        }
+        .hero-pattern {
+            background-color: #fefce8;
+            background-image: radial-gradient(#eab308 0.5px, transparent 0.5px), radial-gradient(#eab308 0.5px, #fefce8 0.5px);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 antialiased bg-gray-50">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md shadow-sm transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <i data-lucide="crown" class="text-durian-500 w-8 h-8"></i>
+                    <span class="font-bold text-2xl text-durian-800">ราชาผลไม้</span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8" id="desktop-menu">
+                    <a href="#about" onclick="smoothScroll(event, 'about')" class="nav-link text-gray-600 hover:text-durian-600 font-medium transition-all py-2 border-b-2 border-transparent">เกี่ยวกับเรา</a>
+                    <a href="#products" onclick="smoothScroll(event, 'products')" class="nav-link text-gray-600 hover:text-durian-600 font-medium transition-all py-2 border-b-2 border-transparent">สายพันธุ์ทุเรียน</a>
+                    <a href="#process" onclick="smoothScroll(event, 'process')" class="nav-link text-gray-600 hover:text-durian-600 font-medium transition-all py-2 border-b-2 border-transparent">มาตรฐานการปลูก</a>
+                    <a href="#contact" onclick="smoothScroll(event, 'contact')" class="nav-link text-gray-600 hover:text-durian-600 font-medium transition-all py-2 border-b-2 border-transparent">ติดต่อเรา</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-durian-600 focus:outline-none">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#about" onclick="smoothScroll(event, 'about')" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-durian-600 hover:bg-durian-50">เกี่ยวกับเรา</a>
+                <a href="#products" onclick="smoothScroll(event, 'products')" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-durian-600 hover:bg-durian-50">สายพันธุ์ทุเรียน</a>
+                <a href="#process" onclick="smoothScroll(event, 'process')" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-durian-600 hover:bg-durian-50">มาตรฐานการปลูก</a>
+                <a href="#contact" onclick="smoothScroll(event, 'contact')" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-durian-600 hover:bg-durian-50">ติดต่อเรา</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden hero-pattern">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto">
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-durian-900 leading-tight mb-6">
+                    สัมผัสรสชาติความอร่อย<br>
+                    <span class="text-durian-600">ระดับพรีเมียม</span> ส่งตรงจากสวน
+                </h1>
+                <p class="text-lg md:text-xl text-gray-700 mb-10">
+                    เราคัดสรรทุเรียนคุณภาพเยี่ยม สุกคาต้น หอม หวาน มัน การันตีเนื้อทุกลูก เพื่อให้คุณได้ลิ้มรสราชาผลไม้ที่ดีที่สุด
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <a href="#products" class="px-8 py-4 bg-durian-500 hover:bg-durian-600 text-white font-semibold rounded-full shadow-lg shadow-durian-500/30 transition-all transform hover:-translate-y-1">
+                        สั่งซื้อทุเรียน
+                    </a>
+                    <a href="#about" class="px-8 py-4 bg-white hover:bg-gray-50 text-durian-800 font-semibold rounded-full shadow-md border border-durian-200 transition-all">
+                        รู้จักสวนของเรา
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="relative">
+                    <div class="aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl relative z-10">
+                        <img src="https://images.unsplash.com/photo-1444858291040-58f756a3bdd6?auto=format&fit=crop&q=80&w=1200" alt="สวนทุเรียนของเรา" class="w-full h-full object-cover">
+                    </div>
+                    <div class="absolute -bottom-6 -right-6 w-32 h-32 bg-leaf-500 rounded-full mix-blend-multiply filter blur-xl opacity-70"></div>
+                    <div class="absolute -top-6 -left-6 w-32 h-32 bg-durian-400 rounded-full mix-blend-multiply filter blur-xl opacity-70"></div>
+                </div>
+                
+                <div>
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-durian-100 text-durian-800 font-semibold text-sm mb-6">
+                        <i data-lucide="leaf" class="w-4 h-4"></i>
+                        <span>ประสบการณ์กว่า 30 ปี</span>
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">ความหลงใหลในทุเรียน <br>สู่การส่งมอบสิ่งที่ดีที่สุด</h2>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        จากสวนเล็กๆ สู่ฟาร์มทุเรียนมาตรฐานส่งออก เราใส่ใจในทุกขั้นตอนการปลูก ตั้งแต่การเตรียมดิน การดูแลรดน้ำ จนถึงการเก็บเกี่ยวในระยะเวลาที่เหมาะสมที่สุด 
+                        เพื่อให้ได้ทุเรียนที่เนื้อเนียนละเอียด รสชาติหวานมันลงตัว ปราศจากสารเคมีตกค้าง
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-6 mt-8">
+                        <div>
+                            <h4 class="text-4xl font-bold text-durian-500 mb-2">100+</h4>
+                            <p class="text-gray-600 font-medium">ไร่ พื้นที่ปลูก</p>
+                        </div>
+                        <div>
+                            <h4 class="text-4xl font-bold text-durian-500 mb-2">5,000+</h4>
+                            <p class="text-gray-600 font-medium">ลูกค้าที่ไว้วางใจ</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">สายพันธุ์ทุเรียนยอดนิยม</h2>
+                <p class="text-gray-600">เราคัดสรรสายพันธุ์ที่ดีที่สุด ปลูกด้วยความใส่ใจ เพื่อให้คุณได้เลือกสรรตามความชื่นชอบ</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Product 1 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 border border-gray-100 group">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&q=80&w=800" alt="หมอนทอง" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-sm font-semibold text-durian-800 shadow-sm">
+                            ขายดีอันดับ 1
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">หมอนทอง (Monthong)</h3>
+                        <p class="text-gray-600 mb-4 text-sm leading-relaxed">
+                            เนื้อเยอะ เมล็ดลีบ รสชาติหวานมันกลมกล่อม กลิ่นไม่ฉุนจัด เหมาะสำหรับผู้ที่เริ่มทานหรือชอบเนื้อสัมผัสที่เนียนนุ่ม
+                        </p>
+                        <div class="flex justify-between items-center mt-6">
+                            <span class="text-2xl font-bold text-durian-600">฿180 <span class="text-sm text-gray-500 font-normal">/ กก.</span></span>
+                            <button onclick="orderItem('หมอนทอง')" class="bg-durian-50 hover:bg-durian-100 text-durian-700 p-3 rounded-full transition-colors">
+                                <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 border border-gray-100 group">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1701046123908-16f3d9b07ef9?auto=format&fit=crop&q=80&w=800" alt="ก้านยาว" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">ก้านยาว (Kan Yao)</h3>
+                        <p class="text-gray-600 mb-4 text-sm leading-relaxed">
+                            เนื้อเนียนละเอียดดุจครีม หวานละมุน กลิ่นหอมเฉพาะตัว เปลือกบาง ทรงกลมสวย เป็นทุเรียนที่หารับประทานได้ยากและมีราคาแพง
+                        </p>
+                        <div class="flex justify-between items-center mt-6">
+                            <span class="text-2xl font-bold text-durian-600">฿350 <span class="text-sm text-gray-500 font-normal">/ กก.</span></span>
+                            <button onclick="orderItem('ก้านยาว')" class="bg-durian-50 hover:bg-durian-100 text-durian-700 p-3 rounded-full transition-colors">
+                                <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 border border-gray-100 group">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1519098901909-b1553a1190af?auto=format&fit=crop&q=80&w=800" alt="ชะนี" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">หมอนทอง (Monthong)</h3>
+                        <p class="text-gray-600 mb-4 text-sm leading-relaxed">
+                            เนื้อเยอะ เมล็ดลีบ รสชาติหวานมันกลมกล่อม กลิ่นไม่ฉุนจัด เหมาะสำหรับผู้ที่เริ่มทานหรือชอบเนื้อสัมผัสที่เนียนนุ่ม
+                        </p>
+                        <div class="flex justify-between items-center mt-6">
+                            <span class="text-2xl font-bold text-durian-600">฿180 <span class="text-sm text-gray-500 font-normal">/ กก.</span></span>
+                            <button onclick="orderItem('หมอนทอง')" class="bg-durian-50 hover:bg-durian-100 text-durian-700 p-3 rounded-full transition-colors">
+                                <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 border border-gray-100 group">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://placehold.co/600x400/fde047/854d0e?text=ก้านยาว" alt="ก้านยาว" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">ก้านยาว (Kan Yao)</h3>
+                        <p class="text-gray-600 mb-4 text-sm leading-relaxed">
+                            เนื้อเนียนละเอียดดุจครีม หวานละมุน กลิ่นหอมเฉพาะตัว เปลือกบาง ทรงกลมสวย เป็นทุเรียนที่หารับประทานได้ยากและมีราคาแพง
+                        </p>
+                        <div class="flex justify-between items-center mt-6">
+                            <span class="text-2xl font-bold text-durian-600">฿350 <span class="text-sm text-gray-500 font-normal">/ กก.</span></span>
+                            <button onclick="orderItem('ก้านยาว')" class="bg-durian-50 hover:bg-durian-100 text-durian-700 p-3 rounded-full transition-colors">
+                                <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 border border-gray-100 group">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://placehold.co/600x400/facc15/713f12?text=ชะนี" alt="ชะนี" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">ชะนี (Chanee)</h3>
+                        <p class="text-gray-600 mb-4 text-sm leading-relaxed">
+                            เนื้อสีเหลืองเข้มจัด รสชาติหวานจัดจ้าน กลิ่นหอมแรงเป็นเอกลักษณ์ เหมาะสำหรับคอทุเรียนที่ชื่นชอบรสชาติและกลิ่นแบบดั้งเดิม
+                        </p>
+                        <div class="flex justify-between items-center mt-6">
+                            <span class="text-2xl font-bold text-durian-600">฿150 <span class="text-sm text-gray-500 font-normal">/ กก.</span></span>
+                            <button onclick="orderItem('ชะนี')" class="bg-durian-50 hover:bg-durian-100 text-durian-700 p-3 rounded-full transition-colors">
+                                <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="process" class="py-20 bg-durian-900 text-white overflow-hidden relative">
+        <div class="absolute inset-0 opacity-10" style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23eab308\' fill-opacity=\'1\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-durian-100 mb-4">มาตรฐานที่เรายึดมั่น</h2>
+                <p class="text-durian-50 max-w-2xl mx-auto opacity-80">ทุกขั้นตอนการผลิตถูกควบคุมด้วยมาตรฐานระดับสูง เพื่อให้ได้ทุเรียนที่ปลอดภัยและอร่อยที่สุด</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Step 1 -->
+                <div class="text-center">
+                    <div class="w-20 h-20 mx-auto bg-durian-800/50 rounded-2xl border border-durian-500/30 flex items-center justify-center mb-6 transform rotate-3 hover:rotate-0 transition-transform">
+                        <i data-lucide="droplets" class="w-10 h-10 text-durian-400"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">ระบบน้ำและการให้ปุ๋ย</h3>
+                    <p class="text-sm text-durian-100/70">ใช้ระบบน้ำหยดและปุ๋ยอินทรีย์เป็นหลัก เพื่อบำรุงต้นให้สมบูรณ์และรักษาสภาพดิน</p>
+                </div>
+                
+                <!-- Step 2 -->
+                <div class="text-center">
+                    <div class="w-20 h-20 mx-auto bg-durian-800/50 rounded-2xl border border-durian-500/30 flex items-center justify-center mb-6 transform -rotate-3 hover:rotate-0 transition-transform">
+                        <i data-lucide="sun" class="w-10 h-10 text-durian-400"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">การดูแลแสงและทรงพุ่ม</h3>
+                    <p class="text-sm text-durian-100/70">ตัดแต่งกิ่งอย่างสม่ำเสมอ เพื่อให้แสงแดดส่องถึง ลดความชื้นและโรคพืช</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="text-center">
+                    <div class="w-20 h-20 mx-auto bg-durian-800/50 rounded-2xl border border-durian-500/30 flex items-center justify-center mb-6 transform rotate-3 hover:rotate-0 transition-transform">
+                        <i data-lucide="check-circle" class="w-10 h-10 text-durian-400"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">คัดระยะเก็บเกี่ยว</h3>
+                    <p class="text-sm text-durian-100/70">คำนวณอายุผลและเคาะฟังเสียง ตัดเฉพาะทุเรียนที่แก่จัด 80-90% เท่านั้น</p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="text-center">
+                    <div class="w-20 h-20 mx-auto bg-durian-800/50 rounded-2xl border border-durian-500/30 flex items-center justify-center mb-6 transform -rotate-3 hover:rotate-0 transition-transform">
+                        <i data-lucide="package-check" class="w-10 h-10 text-durian-400"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">แพ็คเกจและการจัดส่ง</h3>
+                    <p class="text-sm text-durian-100/70">บรรจุกล่องกันกระแทกอย่างดี จัดส่งควบคุมอุณหภูมิ รักษาความสดใหม่ถึงหน้าบ้าน</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-durian-50 rounded-3xl overflow-hidden shadow-xl border border-durian-100">
+                <div class="grid grid-cols-1 lg:grid-cols-2">
+                    <div class="p-10 lg:p-16 flex flex-col justify-center">
+                        <h2 class="text-3xl font-bold text-gray-900 mb-6">สนใจสั่งซื้อ หรือสอบถามข้อมูล</h2>
+                        <p class="text-gray-600 mb-8">
+                            ติดต่อเราได้เลยวันนี้ เรายินดีให้คำปรึกษา แนะนำสายพันธุ์ และอัปเดตราคาล่าสุดส่งตรงจากสวน
+                        </p>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-durian-600 shadow-sm">
+                                    <i data-lucide="phone" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500">เบอร์โทรศัพท์</p>
+                                    <p class="font-semibold text-gray-900">089-123-4567</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-leaf-600 shadow-sm">
+                                    <i data-lucide="message-circle" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500">LINE Official</p>
+                                    <p class="font-semibold text-gray-900">@DurianKing</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-blue-600 shadow-sm">
+                                    <i data-lucide="facebook" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500">Facebook Page</p>
+                                    <p class="font-semibold text-gray-900">สวนทุเรียน ราชาผลไม้</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-200 min-h-[400px] relative">
+                        <!-- Placeholder for Map -->
+                        <div class="absolute inset-0 flex items-center justify-center bg-gray-100">
+                            <div class="text-center text-gray-400">
+                                <i data-lucide="map-pin" class="w-12 h-12 mx-auto mb-2 text-gray-300"></i>
+                                <p>แผนที่สวนทุเรียน (จันทบุรี)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="crown" class="text-durian-500 w-6 h-6"></i>
+                    <span class="font-bold text-xl text-white">ราชาผลไม้</span>
+                </div>
+                <div class="text-sm">
+                    &copy; 2026 ธุรกิจทุเรียนพรีเมียม ราชาผลไม้. สงวนลิขสิทธิ์.
+                </div>
+                <div class="flex gap-4">
+                    <a href="#" class="hover:text-white transition-colors"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                    <a href="#" class="hover:text-white transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom Modal for Alerts (Replacing browser default alert) -->
+    <div id="customAlert" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-[100] hidden flex items-center justify-center opacity-0 transition-opacity duration-300">
+        <div class="bg-white rounded-2xl p-8 max-w-sm w-full mx-4 transform scale-95 transition-transform duration-300" id="customAlertContent">
+            <div class="w-16 h-16 bg-durian-100 rounded-full flex items-center justify-center mx-auto mb-4 text-durian-600">
+                <i data-lucide="check" class="w-8 h-8"></i>
+            </div>
+            <h3 class="text-xl font-bold text-center text-gray-900 mb-2">เพิ่มลงตะกร้าแล้ว!</h3>
+            <p class="text-center text-gray-600 mb-6" id="alertMessage">คุณได้เลือกทุเรียน ...</p>
+            <button onclick="closeAlert()" class="w-full py-3 bg-durian-500 hover:bg-durian-600 text-white rounded-xl font-semibold transition-colors">
+                ตกลง
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // ฟังก์ชันเลื่อนหน้าจออย่างลื่นไหล (Smooth Scroll) ป้องกันปัญหา iframe บล็อกลิงก์แบบเก่า
+        function smoothScroll(event, targetId) {
+            event.preventDefault(); // ยกเลิกการนำทางด้วย Anchor ปกติที่มักจะโดนบล็อกใน Sandbox
+            const targetElement = document.getElementById(targetId);
+            if (targetElement) {
+                const navbarHeight = 80; // ระยะความสูงของเมนูบาร์คงที่ด้านบน
+                const targetPosition = targetElement.offsetTop - navbarHeight;
+                
+                window.scrollTo({
+                    top: targetPosition,
+                    behavior: 'smooth'
+                });
+            }
+        }
+
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        const mobileLinks = menu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // ระบบ ScrollSpy: ไฮไลท์แถบเมนูตามเนื้อหาจริงบนหน้าจอขณะนั้น
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('#desktop-menu .nav-link');
+        const mobileNavLinks = document.querySelectorAll('#mobile-menu .mobile-nav-link');
+
+        function highlightNavigation() {
+            let scrollY = window.pageYOffset;
+            
+            sections.forEach(current => {
+                const sectionHeight = current.offsetHeight;
+                // ตั้งค่าระยะเยื้องล่วงหน้าเพื่อให้ตรงกับการแสดงผลจริง
+                const sectionTop = current.offsetTop - 120; 
+                const sectionId = current.getAttribute('id');
+                
+                if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+                    // อัปเดตเมนูเวอร์ชันหน้าจอใหญ่ (Desktop)
+                    navLinks.forEach(link => {
+                        if (link.getAttribute('href') === `#${sectionId}`) {
+                            link.classList.add('text-durian-600', 'border-durian-500');
+                            link.classList.remove('text-gray-600', 'border-transparent');
+                        } else {
+                            link.classList.remove('text-durian-600', 'border-durian-500');
+                            link.classList.add('text-gray-600', 'border-transparent');
+                        }
+                    });
+                    
+                    // อัปเดตเมนูเวอร์ชันมือถือ (Mobile)
+                    mobileNavLinks.forEach(link => {
+                        if (link.getAttribute('href') === `#${sectionId}`) {
+                            link.classList.add('text-durian-600', 'bg-durian-50');
+                            link.classList.remove('text-gray-700');
+                        } else {
+                            link.classList.remove('text-durian-600', 'bg-durian-50');
+                            link.classList.add('text-gray-700');
+                        }
+                    });
+                }
+            });
+        }
+
+        window.addEventListener('scroll', highlightNavigation);
+        window.addEventListener('load', highlightNavigation);
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 10) {
+                navbar.classList.add('shadow-md');
+                navbar.classList.replace('bg-white/90', 'bg-white/95');
+            } else {
+                navbar.classList.remove('shadow-md');
+                navbar.classList.replace('bg-white/95', 'bg-white/90');
+            }
+        });
+
+        // Custom Alert Logic (Replacing alert())
+        const alertBox = document.getElementById('customAlert');
+        const alertContent = document.getElementById('customAlertContent');
+        const alertMsg = document.getElementById('alertMessage');
+
+        function orderItem(itemName) {
+            alertMsg.textContent = `คุณสนใจสั่งซื้อทุเรียนพันธุ์ "${itemName}" กรุณาติดต่อผ่าน Line @DurianKing เพื่อสอบถามน้ำหนักและราคาประเมินครับ`;
+            
+            // Show modal
+            alertBox.classList.remove('hidden');
+            // Small delay to allow display:block to apply before animating opacity
+            setTimeout(() => {
+                alertBox.classList.remove('opacity-0');
+                alertContent.classList.remove('scale-95');
+            }, 10);
+        }
+
+        function closeAlert() {
+            alertBox.classList.add('opacity-0');
+            alertContent.classList.add('scale-95');
+            setTimeout(() => {
+                alertBox.classList.add('hidden');
+            }, 300); // Wait for transition to finish
+        }
+
+        // Close modal on outside click
+        alertBox.addEventListener('click', (e) => {
+            if (e.target === alertBox) {
+                closeAlert();
+            }
+        });
+    </script>
+</body>
+</html>
